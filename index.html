@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+        radial-gradient(circle at top left,#0ff2 0%,transparent 30%),
+        radial-gradient(circle at bottom right,#ff00ff22 0%,transparent 30%),
+        #0a0f1f;
+    color:white;
+    padding:20px;
+}
+
+div{
+    width:420px;
+    padding:35px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.1);
+
+    box-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px rgba(0,255,255,.4);
+}
+
+div::before{
+    content:"🌆 City Rating App";
+    display:block;
+    text-align:center;
+    font-size:28px;
+    font-weight:600;
+    margin-bottom:25px;
+    color:#00ffff;
+
+    text-shadow:
+        0 0 5px #00ffff,
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:15px;
+    color:#8efcff;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:18px;
+
+    border:none;
+    outline:none;
+    border-radius:12px;
+
+    background:#111827;
+    color:white;
+    font-size:15px;
+
+    box-shadow:
+        inset 0 0 5px rgba(0,255,255,.5),
+        0 0 10px rgba(0,255,255,.4);
+
+    transition:.3s;
+}
+
+input:focus{
+    transform:scale(1.02);
+
+    box-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 30px #00ffff;
+}
+
+button{
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:12px;
+
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+
+    background:linear-gradient(45deg,#00ffff,#00bfff);
+    color:#000;
+
+    transition:.3s;
+
+    box-shadow:
+        0 0 10px #00ffff,
+        0 0 20px #00ffff;
+}
+
+button:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 0 15px #00ffff,
+        0 0 30px #00ffff,
+        0 0 50px #00ffff;
+}
+
+ul{
+    list-style:none;
+    margin-top:25px;
+}
+
+li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:12px;
+    padding:14px;
+
+    border-radius:12px;
+    background:#111827;
+
+    box-shadow:
+        0 0 10px rgba(0,255,255,.3);
+
+    animation:slideIn .3s ease;
+}
+
+li:hover{
+    transform:translateX(5px);
+
+    box-shadow:
+        0 0 10px #00ffff,
+        0 0 20px rgba(0,255,255,.5);
+}
+
+li button{
+    width:auto;
+    padding:8px 15px;
+    margin-left:10px;
+
+    background:linear-gradient(45deg,#ff006e,#ff4d94);
+    color:white;
+
+    box-shadow:
+        0 0 10px #ff006e,
+        0 0 20px #ff006e;
+}
+
+li button:hover{
+    box-shadow:
+        0 0 15px #ff006e,
+        0 0 30px #ff006e;
+}
+
+@keyframes slideIn{
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+</style>
+</head>
+<body>
+    <div>
+        <label for="username">Enter your name :</label>
+        <input type="text" placeholder="Enter city name" id="username" ><br><br>
+        <label for="rating">Enter rating :</label>
+        <input type="number" placeholder="Enter rating" id="rating" ><br><br>
+        <button onclick="add()">Add City</button>
+        <ul></ul>
+    </div>
+    <script>
+        let a=[];   
+        function dis(){
+            let d=document.querySelector('ul');
+            d.innerHTML="";
+            for(let i=0;i<a.length;i++){
+                d.innerHTML+=`<li>${a[i].city}-- Rating : ${a[i].rating}  <button onclick="del(${i})">Del</button></li>`;
+            }
+        }
+        function add(){
+            let b=document.getElementById('username').value;
+            let c=parseInt(document.getElementById('rating').value);
+            let obj={
+                city:b,
+                rating:c
+            };
+            a.push(obj);
+            dis();
+
+            document.getElementById('username').value='';
+            document.getElementById('rating').value='';
+        }
+        function del(i){
+            a.splice(i,1);
+            dis();
+        }
+    </script>
+    
+</body>
+</html>
